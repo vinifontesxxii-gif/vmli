@@ -1,0 +1,9 @@
+# Railway Configuration
+# Deploy automático no Railway
+
+# Variáveis de ambiente necessárias
+NODE_ENV=production
+PORT=3000
+
+# Comando de inicialização
+CMD: node server.js

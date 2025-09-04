@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMLI Assist - Teste do WhatsApp Bot</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>VMLI Assist</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="toggleSettings()">
+                        <i class="fas fa-cog"></i>
+                        Configurações
+                    </button>
+                    <button class="btn btn-primary" onclick="resetConversation()">
+                        <i class="fas fa-refresh"></i>
+                        Nova Conversa
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-info-circle"></i> Informações</h3>
+                    <div class="info-card">
+                        <div class="info-item">
+                            <span class="label">Status:</span>
+                            <span class="value status-online" id="connection-status">Online</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Usuário:</span>
+                            <span class="value" id="current-user">5511999999999</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Mensagens:</span>
+                            <span class="value" id="message-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-line"></i> Analytics</h3>
+                    <div class="analytics-card">
+                        <div class="analytics-item">
+                            <div class="analytics-number" id="total-leads">0</div>
+                            <div class="analytics-label">Leads Gerados</div>
+                        </div>
+                        <div class="analytics-item">
+                            <div class="analytics-number" id="total-conversations">0</div>
+                            <div class="analytics-label">Conversas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-tools"></i> Testes Rápidos</h3>
+                    <div class="quick-tests">
+                        <button class="quick-test-btn" onclick="sendQuickTest('menu')">
+                            <i class="fas fa-home"></i>
+                            Menu Principal
+                        </button>
+                        <button class="quick-test-btn" onclick="sendQuickTest('orcamento')">
+                            <i class="fas fa-calculator"></i>
+                            Orçamento
+                        </button>
+                        <button class="quick-test-btn" onclick="sendQuickTest('agendamento')">
+                            <i class="fas fa-calendar"></i>
+                            Agendamento
+                        </button>
+                        <button class="quick-test-btn" onclick="sendQuickTest('faq')">
+                            <i class="fas fa-question"></i>
+                            FAQ
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <section class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <div class="chat-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="chat-details">
+                            <h3>VMLI Assist Bot</h3>
+                            <span class="chat-status">Respondendo automaticamente</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-icon" onclick="clearChat()" title="Limpar chat">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="btn-icon" onclick="exportChat()" title="Exportar conversa">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Messages will be inserted here -->
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="input-container">
+                        <input type="text" id="message-input" placeholder="Digite sua mensagem..." onkeypress="handleKeyPress(event)">
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-actions">
+                        <button class="action-btn" onclick="toggleTyping()" title="Simular digitação">
+                            <i class="fas fa-keyboard"></i>
+                        </button>
+                        <button class="action-btn" onclick="toggleOnline()" title="Alternar status">
+                            <i class="fas fa-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cog"></i> Configurações</h3>
+                    <button class="close-btn" onclick="toggleSettings()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label for="phone-number">Número de Telefone:</label>
+                        <input type="text" id="phone-number" value="5511999999999" placeholder="Digite o número de telefone">
+                    </div>
+                    <div class="setting-group">
+                        <label for="api-url">URL da API:</label>
+                        <input type="text" id="api-url" value="http://localhost:3000" placeholder="URL da API">
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="auto-scroll" checked>
+                            Auto-scroll para novas mensagens
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="show-timestamps" checked>
+                            Mostrar timestamps
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="toggleSettings()">Cancelar</button>
+                    <button class="btn btn-primary" onclick="saveSettings()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
